@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08090b">
+<title>ثبت سفارش | NDH Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--silver:#dfe3eb;--muted:#9ba1ad;--line:rgba(225,230,240,.16)}
+body{min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#242833 0,transparent 42%),radial-gradient(ellipse at 0% 50%,rgba(145,155,175,.07),transparent 38%),#07080a;color:#f7f8fb;font-family:Vazirmatn,sans-serif;padding:24px 14px;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(120deg,transparent 20%,rgba(255,255,255,.025) 45%,transparent 65%);background-size:220% 100%;animation:shine 12s linear infinite}
+.container{max-width:760px;margin:auto;position:relative}
+header{text-align:center;padding:32px 0;animation:up .7s both}
+.logo{font-size:clamp(54px,13vw,76px);font-weight:800;letter-spacing:7px;text-shadow:0 0 25px #dfe3eb33}
+.subtitle{color:var(--muted);margin-top:10px;font-size:13px}
+.line{width:90px;height:1px;background:linear-gradient(90deg,transparent,#e7eaf0,transparent);margin:23px auto}
+h1{font-size:clamp(23px,5vw,30px);font-weight:800}.intro{color:#b6bbc5;margin-top:8px;font-size:14px}
+.card{background:linear-gradient(145deg,#ffffff0b,#ffffff05);border:1px solid var(--line);border-radius:19px;padding:24px;margin-bottom:18px;box-shadow:0 16px 40px #0004,inset 0 1px #ffffff0d;backdrop-filter:blur(14px);animation:up .7s both;transition:.3s;position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,#ffffff66,transparent)}
+.card:hover{transform:translateY(-2px);border-color:#e1e6f044;box-shadow:0 20px 46px #0005,0 0 22px #dce1f00a}
+h2{font-size:17px;margin-bottom:21px;display:flex;align-items:center;gap:12px}
+.num{direction:ltr;display:inline-grid;place-items:center;width:34px;height:34px;border:1px solid #ffffff33;border-radius:10px;color:#e3e6ee;font-size:12px;background:#ffffff08}
+label{display:block;font-size:13px;color:#c5c9d2;margin-bottom:8px}
+input,select,textarea{width:100%;background:#040507a6;border:1px solid #ffffff22;border-radius:11px;padding:13px 14px;color:#f7f8fb;font:14px Vazirmatn,sans-serif;margin-bottom:17px;outline:none;transition:.25s}
+input::placeholder,textarea::placeholder{color:#777e8a}
+input:focus,select:focus,textarea:focus{border-color:#e6ebf0aa;box-shadow:0 0 0 3px #dce1f012,0 0 18px #dce1f00d}
+textarea{resize:vertical;min-height:95px;line-height:1.9}option{background:#111318}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.full{grid-column:1/-1}
+.submit{width:100%;padding:16px;background:linear-gradient(135deg,#f3f4f7,#b9bfca 55%,#e8eaf0);color:#090a0c;border:1px solid #fff;border-radius:13px;font:800 16px Vazirmatn,sans-serif;cursor:pointer;transition:.25s;box-shadow:0 8px 26px #d2daeb1f}
+.submit:hover{transform:translateY(-2px);box-shadow:0 12px 32px #d2daeb33}
+.note{text-align:center;color:#7f8591;font-size:12px;line-height:2;margin-top:18px}
+footer{text-align:center;color:#656b76;padding:25px 0;font-size:11px;letter-spacing:3px}
+.success{display:none;background:linear-gradient(145deg,#ffffff0b,#ffffff05);border:1px solid #e1e6f033;border-radius:16px;padding:22px;margin-top:20px;text-align:center;line-height:2;animation:up .4s both}
+.success h3{font-size:17px;margin-bottom:8px}.success p{font-size:13px;color:#aeb4bf;margin-bottom:15px}
+.actions{display:grid;gap:10px}.send,.copy{display:block;text-align:center;width:100%;padding:13px;border-radius:12px;font:800 14px Vazirmatn,sans-serif;cursor:pointer;text-decoration:none}
+.send{background:linear-gradient(135deg,#f3f4f7,#b9bfca);color:#08090b}.copy{background:#ffffff0f;color:#f2f4f8;border:1px solid #ffffff2e}
+.small-note{font-size:11px;color:#8f96a2;margin-top:12px}
+@keyframes up{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+@keyframes shine{0%{background-position:200% 0}100%{background-position:-20% 0}}
+@media(max-width:520px){body{padding:14px 11px}.card{padding:18px;border-radius:16px}.grid{grid-template-columns:1fr}.full{grid-column:auto}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<div class="logo">NDH</div><div class="subtitle">STUDIO | طراحی با هویت خاص</div><div class="line"></div>
+<h1>فرم ثبت سفارش</h1><p class="intro">برای شروع پروژه خود، فرم زیر را تکمیل کنید.</p>
+</header>
+<form id="orderForm">
+<section class="card">
+<h2><span class="num">01</span> اطلاعات مشتری</h2>
+<div class="grid">
+<div><label for="name">نام و نام خانوادگی *</label><input id="name" name="name" required placeholder="نام شما"></div>
+<div><label for="contact">راه ارتباطی اصلی *</label><input id="contact" name="contact" required placeholder="مثلاً شماره یا آیدی"></div>
+<div><label for="brand">نام برند/کسب‌وکار</label><input id="brand" name="brand" placeholder="نام برند"></div>
+<div><label for="instagram">آیدی اینستاگرام</label><input id="instagram" name="instagram" placeholder="@username"></div>
+<div><label for="eitaa">آیدی ایتا</label><input id="eitaa" name="eitaa" placeholder="@username"></div>
+<div><label for="rubika">آیدی روبیکا</label><input id="rubika" name="rubika" placeholder="@username"></div>
+<div class="full"><label for="telegram">آیدی تلگرام (اختیاری)</label><input id="telegram" name="telegram" placeholder="@username"></div>
+</div>
+</section>
+<section class="card">
+<h2><span class="num">02</span> جزئیات پروژه</h2>
+<div class="grid">
+<div><label for="type">نوع سفارش *</label><select id="type" name="type" required><option value="">انتخاب کنید</option><option>طراحی لوگو</option><option>طراحی بنر</option><option>طراحی پوستر</option><option>پکیج طراحی</option><option>سایر خدمات طراحی</option></select></div>
+<div><label for="subject">موضوع پروژه *</label><input id="subject" name="subject" required placeholder="مثلاً لوگوی کافه"></div>
+<div><label for="style">سبک طراحی</label><select id="style" name="style"><option>لوکس و حرفه‌ای</option><option>مینیمال</option><option>مدرن</option><option>فانتزی</option><option>کلاسیک</option><option>آزاد - پیشنهاد طراح</option></select></div>
+<div><label for="colors">رنگ‌های موردنظر</label><input id="colors" name="colors" placeholder="مثلاً مشکی و سفید"></div>
+<div><label for="dimensions">ابعاد/سایز طرح</label><input id="dimensions" name="dimensions" placeholder="مثلاً پست اینستاگرام"></div>
+<div><label for="quantity">تعداد طرح موردنیاز</label><select id="quantity" name="quantity"><option>۱ عدد</option><option>۲ عدد</option><option>۳ عدد</option><option>۴ عدد یا بیشتر</option><option>پیشنهاد طراح</option></select></div>
+<div class="full"><label for="text">متن موردنیاز داخل طرح</label><textarea id="text" name="text" placeholder="متن، شعار، نام برند و..."></textarea></div>
+<div class="full"><label for="reference">لینک نمونه یا طرح الهام‌بخش</label><input id="reference" name="reference" type="url" placeholder="https://..."></div>
+<div class="full"><label for="details">توضیحات تکمیلی و ایده شما</label><textarea id="details" name="details" placeholder="هر چیزی که کمک می‌کند طرح دقیق‌تر شود..."></textarea></div>
+</div>
+</section>
+<section class="card">
+<h2><span class="num">03</span> شرایط سفارش</h2>
+<div class="grid">
+<div><label for="budget">بودجه تقریبی</label><select id="budget" name="budget"><option>اقتصادی</option><option>متوسط</option><option>حرفه‌ای</option><option>توافق با طراح</option></select></div>
+<div><label for="format">فرمت خروجی</label><select id="format" name="format"><option>PNG</option><option>JPG</option><option>PDF</option><option>همه موارد</option></select></div>
+<div><label for="deadline">زمان تحویل مدنظر</label><select id="deadline" name="deadline"><option>۲ تا ۳ روز کاری (معمول)</option><option>در اولین فرصت</option><option>زمان مشخصی ندارم</option><option>می‌خواهم با طراح هماهنگ کنم</option></select></div>
+<div><label for="revisions">اصلاحات مدنظر</label><select id="revisions" name="revisions"><option>طبق شرایط NDH (۲ بار اصلاح)</option><option>نیاز به هماهنگی</option></select></div>
+<div class="full"><label for="usage">طرح برای کجا استفاده می‌شود؟</label><select id="usage" name="usage"><option>اینستاگرام و شبکه‌های اجتماعی</option><option>چاپ</option><option>وب‌سایت</option><option>استفاده شخصی</option><option>سایر / چند مورد</option></select></div>
+</div>
+</section>
+<button class="submit" type="submit">ثبت سفارش <span aria-hidden="true">↗</span></button>
+<div class="success" id="successMessage" aria-live="polite">
+<h3>سفارش شما آماده ارسال است</h3><p>متن سفارش را کپی کنید؛ سپس وارد ایتا شوید و آن را در گفت‌وگو با NDH_OFFICIAL خودتان ارسال کنید.</p>
+<div class="actions"><button class="copy" type="button" id="copyOrder">کپی متن سفارش</button><a class="send" href="https://eitaa.com/NDH_OFFICIAL" target="_blank" rel="noopener">رفتن به ایتا NDH_OFFICIAL</a></div>
+<div class="small-note">ارسال نهایی پیام با خود شماست. لینک ایتا لزوماً متن را خودکار در چت وارد نمی‌کند.</div>
+</div>
+<p class="note">زمان تحویل معمولاً ۲ تا ۳ روز کاری است.<br>NDH STUDIO ©</p>
+</form>
+<footer>DESIGNED WITH PRECISION</footer>
+</div>
+<script>
+const form=document.getElementById('orderForm');
+const successMessage=document.getElementById('successMessage');
+let orderText='';
+const labels={name:'نام مشتری',contact:'راه ارتباطی اصلی',brand:'نام برند',instagram:'آیدی اینستاگرام',eitaa:'آیدی ایتا',rubika:'آیدی روبیکا',telegram:'آیدی تلگرام',type:'نوع سفارش',subject:'موضوع پروژه',style:'سبک طراحی',colors:'رنگ‌های موردنظر',dimensions:'ابعاد طرح',quantity:'تعداد',text:'متن داخل طرح',reference:'لینک نمونه',details:'توضیحات',budget:'بودجه',format:'فرمت خروجی',deadline:'زمان تحویل',revisions:'اصلاحات',usage:'محل استفاده'};
+form.addEventListener('submit',function(e){
+ e.preventDefault();
+ const data=new FormData(form);
+ orderText='🖤 سفارش جدید NDH STUDIO\n━━━━━━━━━━━━━━\n';
+ for(const [key,value] of data.entries()){if(String(value).trim())orderText+=(labels[key]||key)+': '+value+'\n';}
+ orderText+='━━━━━━━━━━━━━━\nثبت‌شده از فرم سفارش NDH';
+ successMessage.style.display='block';
+ successMessage.scrollIntoView({behavior:'smooth',block:'center'});
+});
+document.getElementById('copyOrder').addEventListener('click',async function(){
+ try{await navigator.clipboard.writeText(orderText);this.textContent='متن سفارش کپی شد ✓';}
+ catch(err){const area=document.createElement('textarea');area.value=orderText;document.body.appendChild(area);area.select();document.execCommand('copy');area.remove();this.textContent='متن سفارش کپی شد ✓';}
+});
+</script>
+</body>
+</html>
